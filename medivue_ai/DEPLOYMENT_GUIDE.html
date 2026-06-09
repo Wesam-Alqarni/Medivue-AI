@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل رفع Medivue AI</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0F172A;
+    color: #F1F5F9;
+    min-height: 100vh;
+    padding: 32px 20px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  h1 {
+    color: #38BDF8;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: #94A3B8;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1rem;
+  }
+
+  .path-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .path-card {
+    flex: 1;
+    min-width: 240px;
+    background: #1E293B;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #334155;
+    position: relative;
+  }
+  .path-card.highlight { border-color: #38BDF8; }
+  .badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: #38BDF8;
+    color: #0F172A;
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 3px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.06em;
+  }
+  .path-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .path-title { font-size: 1.1rem; font-weight: 700; color: #F1F5F9; margin-bottom: 6px; }
+  .path-desc { font-size: 0.85rem; color: #94A3B8; line-height: 1.6; }
+
+  .section { margin-bottom: 40px; }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #38BDF8;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #334155;
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #1E293B;
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid #334155;
+  }
+  .step-num {
+    min-width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #38BDF8, #6366F1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-weight: 700; color: #F1F5F9; margin-bottom: 4px; font-size: 0.95rem; }
+  .step-desc { color: #94A3B8; font-size: 0.85rem; line-height: 1.6; }
+  code {
+    background: #0F172A;
+    border: 1px solid #334155;
+    color: #38BDF8;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-family: 'Courier New', monospace;
+    direction: ltr;
+    display: inline-block;
+  }
+  .code-block {
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-left: 3px solid #38BDF8;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: #22C55E;
+    direction: ltr;
+    text-align: left;
+    margin-top: 8px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  .tip {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: #F59E0B;
+    margin-top: 10px;
+  }
+
+  .method-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .method-tab {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    color: #94A3B8;
+    cursor: pointer;
+  }
+  .method-tab.active { border-color: #38BDF8; color: #38BDF8; background: rgba(56,189,248,0.08); }
+
+  .apk-methods { display: flex; gap: 16px; flex-wrap: wrap; }
+  .apk-method {
+    flex: 1;
+    min-width: 200px;
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .apk-method:first-child { border-color: #22C55E; }
+  .apk-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+    margin-bottom: 6px;
+  }
+  .apk-title { font-weight: 700; color: #F1F5F9; margin-bottom: 8px; font-size: 0.95rem; }
+  .apk-desc { font-size: 0.82rem; color: #94A3B8; line-height: 1.5; }
+  .difficulty {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 99px;
+  }
+  .easy   { background: rgba(34,197,94,0.1);  color: #22C55E; border: 1px solid rgba(34,197,94,0.3); }
+  .medium { background: rgba(245,158,11,0.1); color: #F59E0B; border: 1px solid rgba(245,158,11,0.3); }
+  .hard   { background: rgba(239,68,68,0.1);  color: #EF4444; border: 1px solid rgba(239,68,68,0.3); }
+
+  footer {
+    text-align: center;
+    color: #475569;
+    font-size: 0.78rem;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #1E293B;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🩺 Medivue AI</h1>
+  <p class="subtitle">دليل رفع الموقع وبناء تطبيق الأندرويد</p>
+
+  <!-- Path overview -->
+  <div class="path-row">
+    <div class="path-card highlight">
+      <div class="badge">⭐ الموصى به</div>
+      <div class="path-icon">🌐</div>
+      <div class="path-title">موقع ويب (Streamlit Cloud)</div>
+      <div class="path-desc">رابط مباشر على الإنترنت — مجاني تماماً — يعمل على كل جهاز بدون أي تثبيت</div>
+    </div>
+    <div class="path-card">
+      <div class="path-icon">📱</div>
+      <div class="path-title">تطبيق أندرويد (APK)</div>
+      <div class="path-desc">يثبَّت على الجوال كأي تطبيق عادي — يفتح نفس الموقع في واجهة تطبيق</div>
+    </div>
+  </div>
+
+  <!-- Website deployment -->
+  <div class="section">
+    <div class="section-title">🌐 المسار الأول — رفع الموقع</div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">أنشئ مستودع على GitHub</div>
+          <div class="step-desc">
+            روح على <code>github.com</code> → اضغط <code>New repository</code> →
+            اسمه <code>medivue-ai</code> → اتركه Public → اضغط Create
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">ارفع ملفات المشروع</div>
+          <div class="step-desc">
+            الطريقة السهلة: في GitHub اضغط <code>uploading an existing file</code> وارفع كل الملفات<br><br>
+            أو عبر Terminal:
+          </div>
+          <div class="code-block">cd medivue_ai
+git init
+git add .
+git commit -m "Medivue AI - Initial"
+git remote add origin https://github.com/USERNAME/medivue-ai.git
+git push -u origin main</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">ارفع على Streamlit Cloud</div>
+          <div class="step-desc">
+            روح على <code>share.streamlit.io</code> → سجل دخول بـ GitHub →
+            اضغط <code>New app</code> → اختر الـ repo → في "Main file path" اكتب:
+          </div>
+          <div class="code-block">streamlit_app.py</div>
+          <div class="tip">⚡ بعد 1–2 دقيقة يطلع رابطك مثلاً: <code>username-medivue-ai.streamlit.app</code></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APK deployment -->
+  <div class="section">
+    <div class="section-title">📱 المسار الثاني — بناء APK أندرويد</div>
+
+    <div class="tip" style="margin-bottom: 20px;">
+      ⚠️ <b>شرط أساسي:</b> لازم يكون عندك رابط موقع شغّال أولاً (الخطوة السابقة)
+    </div>
+
+    <div class="apk-methods">
+      <div class="apk-method">
+        <div class="apk-label">الطريقة 1</div>
+        <div class="apk-title">🏗️ PWABuilder</div>
+        <div class="apk-desc">
+          1. روح على <code>pwabuilder.com</code><br>
+          2. أدخل رابط موقعك<br>
+          3. اضغط <code>Package for stores</code><br>
+          4. اختر <code>Android</code><br>
+          5. حمّل الـ APK مباشرة
+        </div>
+        <span class="difficulty easy">سهل جداً</span>
+      </div>
+
+      <div class="apk-method">
+        <div class="apk-label">الطريقة 2</div>
+        <div class="apk-title">📲 Chrome على الجوال</div>
+        <div class="apk-desc">
+          1. افتح رابط الموقع في Chrome أندرويد<br>
+          2. اضغط ⋮ (ثلاث نقاط)<br>
+          3. اختر "Add to Home Screen"<br>
+          4. يتثبت كتطبيق فوراً ✅
+        </div>
+        <span class="difficulty easy">لا يحتاج أي شيء</span>
+      </div>
+
+      <div class="apk-method">
+        <div class="apk-label">الطريقة 3</div>
+        <div class="apk-title">🛠️ Bubblewrap CLI</div>
+        <div class="apk-desc">
+          يحتاج: Node.js + Android Studio
+        </div>
+        <div class="code-block" style="font-size: 0.75rem;">npm i -g @bubblewrap/cli
+bubblewrap init \
+  --manifest YOUR_URL/manifest.json
+bubblewrap build</div>
+        <span class="difficulty hard">متقدم</span>
+      </div>
+    </div>
+
+    <div class="tip" style="margin-top: 20px;">
+      📌 <b>تثبيت APK على أندرويد:</b> اذهب لـ الإعدادات ← الأمان ← فعّل "Unknown Sources" أو "Install unknown apps"
+    </div>
+  </div>
+
+  <footer>
+    🩺 Medivue AI — Educational Health Insight System · Not a medical diagnostic tool
+  </footer>
+
+</div>
+</body>
+</html>
